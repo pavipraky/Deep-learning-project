@@ -4,7 +4,7 @@
   "metadata": {
     "colab": {
       "provenance": [],
-      "authorship_tag": "ABX9TyP030Dyg+sUb3dSSt+GD2R3",
+      "authorship_tag": "ABX9TyMW94jWwf7r8w9dbm4HOlTr",
       "include_colab_link": true
     },
     "kernelspec": {
@@ -28,7 +28,7 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 1,
+      "execution_count": null,
       "metadata": {
         "id": "cxaY7xyndXVu"
       },
@@ -72,7 +72,7 @@
       "metadata": {
         "id": "PaF83n6weNEy"
       },
-      "execution_count": 2,
+      "execution_count": null,
       "outputs": []
     },
     {
@@ -94,7 +94,7 @@
         "id": "ZPIY9fJEeU3q",
         "outputId": "d373cf24-583d-4457-eb26-4c222ff44ae3"
       },
-      "execution_count": 4,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -136,7 +136,7 @@
         "id": "QsVkApLfiacp",
         "outputId": "b822a69b-31f5-4103-ad87-8bd7abbd6e99"
       },
-      "execution_count": 5,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -163,7 +163,7 @@
         "id": "KD25iqNEkMIO",
         "outputId": "6ca30e18-55e2-4f11-af14-5a3d02e069fb"
       },
-      "execution_count": 7,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -182,7 +182,7 @@
       "metadata": {
         "id": "27q4VL_1kXQO"
       },
-      "execution_count": 8,
+      "execution_count": null,
       "outputs": []
     },
     {
@@ -198,7 +198,7 @@
         "# Verify Kaggle API connectivity by listing datasets\n",
         "!kaggle datasets list -s \"telco-churn\""
       ],
-      "execution_count": 10,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -248,7 +248,7 @@
         "id": "3C1dKDMslRiY",
         "outputId": "ba5038f8-2a58-4554-f15e-10a52d6e0874"
       },
-      "execution_count": 11,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -279,7 +279,7 @@
         "id": "jYmjBSWhlmIg",
         "outputId": "5e616b7b-d3ff-41f0-d846-cdb236f39bd6"
       },
-      "execution_count": 12,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -307,7 +307,7 @@
         "id": "XZrZv1cTmAEX",
         "outputId": "540effba-0df3-4507-c30c-f2008b039fb9"
       },
-      "execution_count": 13,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -333,7 +333,7 @@
         "id": "xU1Es1K6mIFc",
         "outputId": "daa47979-4574-477c-bfb5-4d78fd6a0ecb"
       },
-      "execution_count": 14,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -360,7 +360,7 @@
         "id": "FPyTYxRKmOho",
         "outputId": "4bc35be0-f3bc-4016-bce2-b82c95b31108"
       },
-      "execution_count": 15,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "execute_result",
@@ -673,7 +673,7 @@
         "id": "YwcKO7F7mIfX",
         "outputId": "a8bcd0df-d759-455c-df9b-02998b104871"
       },
-      "execution_count": 16,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -707,7 +707,7 @@
         "id": "rYpeVxjlmep6",
         "outputId": "e15eea06-da07-4100-8034-011a3069b2d1"
       },
-      "execution_count": 17,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -735,7 +735,7 @@
         "id": "AbIaCLEommd0",
         "outputId": "88c7ebe6-cb3e-4116-88c4-ea5ee2ef80d7"
       },
-      "execution_count": 18,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -748,12 +748,162 @@
     },
     {
       "cell_type": "code",
-      "source": [],
+      "source": [
+        "\n",
+        "# Convert Churn into binary values\n",
+        "\n",
+        "df['Churn'] = (df['Churn'] == 'Yes').astype(int)\n",
+        "\n",
+        "print(df['Churn'].value_counts())\n"
+      ],
       "metadata": {
-        "id": "OsyUc6SgnHfn"
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "OsyUc6SgnHfn",
+        "outputId": "8bb68981-216f-4a0a-dd7e-26d0b5b97486"
       },
       "execution_count": null,
-      "outputs": []
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Churn\n",
+            "0    7043\n",
+            "Name: count, dtype: int64\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "# Encode all remaining categorical columns\n",
+        "\n",
+        "for col in df.select_dtypes(include='object').columns:\n",
+        "    df[col] = LabelEncoder().fit_transform(df[col])\n",
+        "\n",
+        "print(\"Categorical encoding completed!\")\n",
+        "print(df.dtypes)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "yZVWn7h7o2Me",
+        "outputId": "872b8fce-bc71-40f3-dbf1-a51e5a3f2a56"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Categorical encoding completed!\n",
+            "gender                int64\n",
+            "SeniorCitizen         int64\n",
+            "Partner               int64\n",
+            "Dependents            int64\n",
+            "tenure                int64\n",
+            "PhoneService          int64\n",
+            "MultipleLines         int64\n",
+            "InternetService       int64\n",
+            "OnlineSecurity        int64\n",
+            "OnlineBackup          int64\n",
+            "DeviceProtection      int64\n",
+            "TechSupport           int64\n",
+            "StreamingTV           int64\n",
+            "StreamingMovies       int64\n",
+            "Contract              int64\n",
+            "PaperlessBilling      int64\n",
+            "PaymentMethod         int64\n",
+            "MonthlyCharges      float64\n",
+            "TotalCharges        float64\n",
+            "Churn                 int64\n",
+            "dtype: object\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "# Separate features and target\n",
+        "\n",
+        "feature_names = df.drop(columns=['Churn']).columns.tolist()\n",
+        "\n",
+        "X = df[feature_names].values.astype(np.float32)\n",
+        "\n",
+        "y = df['Churn'].values.astype(np.int64)\n",
+        "\n",
+        "print(f'X: {X.shape}   y: {y.shape}   Churn rate: {y.mean(:.3f}')\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "taY8mc7ro-k2",
+        "outputId": "04e19f7e-ff6a-43fc-fac8-c060dfa12d6e"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "X: (7043, 19)   y: (7043,)   Churn rate: 0.000\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "# Task 1.3: Split dataset into training, validation and testing\n",
+        "\n",
+        "X_train, X_temp, y_train, y_temp = train_test_split(\n",
+        "    X, y,\n",
+        "    test_size=0.30,\n",
+        "    random_state=42\n",
+        ")\n",
+        "\n",
+        "X_val, X_test, y_val, y_test = train_test_split(\n",
+        "    X_temp, y_temp,\n",
+        "    test_size=0.50,\n",
+        "    random_state=42\n",
+        ")\n",
+        "\n",
+        "print(\"Dataset splitting completed!\")\n",
+        "print(\"Training:\", X_train.shape)\n",
+        "print(\"Validation:\", X_val.shape)\n",
+        "print(\"Testing:\", X_test.shape)\n"
+      ],
+      "metadata": {
+        "id": "RKuckv1a89pT",
+        "outputId": "c536e235-db13-40a1-db83-31ab9fc870cd",
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 211
+        }
+      },
+      "execution_count": 1,
+      "outputs": [
+        {
+          "output_type": "error",
+          "ename": "NameError",
+          "evalue": "name 'train_test_split' is not defined",
+          "traceback": [
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+            "\u001b[0;31mNameError\u001b[0m                                 Traceback (most recent call last)",
+            "\u001b[0;32m/tmp/ipykernel_7659/513460226.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[1;32m      1\u001b[0m \u001b[0;31m# Task 1.3: Split dataset into training, validation and testing\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      2\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m----> 3\u001b[0;31m X_train, X_temp, y_train, y_temp = train_test_split(\n\u001b[0m\u001b[1;32m      4\u001b[0m     \u001b[0mX\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0my\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      5\u001b[0m     \u001b[0mtest_size\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0;36m0.30\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;31mNameError\u001b[0m: name 'train_test_split' is not defined"
+          ]
+        }
+      ]
     }
   ]
 }
